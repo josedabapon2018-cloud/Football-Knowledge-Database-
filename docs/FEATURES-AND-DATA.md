@@ -41,3 +41,8 @@ Records now support stable links to other records through a `links` object. Sing
 La base inicial se orienta al fútbol masculino: se retiraron los campos de categoría femenina/mixta y el tipo de club que duplicaban esa decisión. En competiciones se conserva el ámbito clubes/selecciones, que sí es una distinción funcional; el campo genérico de rol queda oculto en ese módulo. Cuando un selector ofrece "Otro/Otra", aparece un campo de especificación obligatorio y no se permite guardar sin completarlo.
 
 Se ampliaron los vínculos entre fichas: jugadores con clubes anteriores, entrenadores, partidos y premios; clubes con jugadores, entrenadores, competiciones, temporadas, partidos, premios y táctica; competiciones con participantes, jugadores, entrenadores, árbitros, partidos, temporadas y premios; además de relaciones entre selecciones, federaciones, estadios, árbitros, temporadas, partidos y conceptos tácticos. Las relaciones siguen apuntando a fichas existentes y permiten múltiples selecciones donde corresponde.
+
+
+## Clasificación de clubes y competiciones
+
+En clubes, la condición competitiva es una clasificación múltiple: profesional, semiprofesional, amateur, formativo, filial y reserva. Se puede marcar más de una condición, ya que pueden coexistir dentro de la estructura de un club. El campo genérico «Rol» se oculta en clubes y competiciones; en competiciones se utilizan los campos específicos «Ámbito», «Nivel / división» y «Formato».
