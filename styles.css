@@ -35,3 +35,22 @@
 .extra-details{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .extra-detail{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(0,1.2fr);gap:8px;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
 .extra-detail b{color:var(--green2);font-weight:700}.extra-detail span{color:var(--muted);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* FKD usability pass */
+#recordDialog{width:min(760px,calc(100% - 24px));max-height:min(90dvh,900px);overflow:auto;padding:clamp(16px,3vw,28px)}
+#recordForm{display:block}
+#recordForm .common-fields{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+#recordForm .section-caption,#recordForm label:nth-of-type(1),#recordForm label:has(textarea){grid-column:1/-1}
+#specificFields{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+#specificFields .specific-heading{grid-column:1/-1}
+#recordForm label,#specificFields label{min-width:0}
+#recordForm input:focus-visible,#recordForm textarea:focus-visible,#specificFields input:focus-visible,#specificFields textarea:focus-visible,#specificFields select:focus-visible,.filter:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.dialog-actions{position:sticky;bottom:-1px;background:var(--panel);padding:12px 0 2px;border-top:1px solid var(--line)}
+.import-label{display:inline-flex;align-items:center;cursor:pointer}
+.module-toolbar .filter-search{flex:1;min-width:140px}
+.module-toolbar select{min-width:150px}
+.record-card{transition:border-color .16s ease,transform .16s ease}
+.record-card:hover{transform:translateY(-2px)}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){#recordDialog{width:calc(100% - 16px);max-height:92dvh;padding:16px}#recordForm .common-fields,#specificFields{grid-template-columns:1fr}#recordForm .common-fields>* ,#specificFields>*{grid-column:1/-1}.module-toolbar select{flex:1;min-width:120px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
