@@ -8,8 +8,8 @@ The repository includes a GitHub Actions validation workflow (JavaScript syntax,
 
 - Responsive, installable web app (PWA) with dark, light and green themes.
 - Modules for players, clubs, competitions, coaches, national teams, federations, stadiums, referees, seasons, historic matches, awards, tactics and manual alerts.
-- Create, edit, search and delete records.
-- Record country, role/category, year range, description and notes.
+- Create, edit, search across all record fields, sort and delete records.
+- Record shared metadata plus category-specific fields for every module.
 - Local browser storage; JSON backup/import and CSV export.
 - Print-friendly layout to save a PDF from the browser.
 - Basic offline app-shell cache after the first successful load.
@@ -26,7 +26,7 @@ Serve this folder from a local static web server. Opening `index.html` directly 
 3. Open **Actions**, run the workflow **Deploy FKD to GitHub Pages**, and wait for it to finish.
 4. Open the published URL. On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Install app / Add to Home screen.
 
-The validation workflow runs on pushes to `main`. The deployment workflow is manual so Pages is not deployed until the owner enables GitHub Actions as the Pages source.
+The validation workflow runs on pushes to `main`. The deployment workflow runs automatically on pushes to `main` after GitHub Pages is configured to use GitHub Actions.
 
 ## Data and privacy
 
