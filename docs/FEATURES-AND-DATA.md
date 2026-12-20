@@ -6,7 +6,7 @@ Each record currently contains:
 - `id`: local identifier
 - `name`: required display name
 - `country`, `role`: optional descriptive fields
-- `startYear`, `endYear`: optional year range
+- `extra`: module-specific values (dates, statistics, honours, formats and other attributes)
 - `description`, `notes`: optional text
 - `createdAt`, `updatedAt`: timestamps
 
@@ -26,6 +26,6 @@ The service worker caches the static application shell. It does not provide serv
 
 ## Module-specific structured fields (v0.3)
 
-The record editor now adds a dedicated field set for each of the 13 modules. The common name, country, category, year range, description and notes remain available, while module-specific values are stored in an `extra` object on each record. Existing v2 records remain readable; records created before these fields existed simply show blank module-specific inputs when edited.
+The record editor now adds a dedicated field set for each of the 13 modules. The common name, country, category, description and notes remain available, while module-specific values are stored in an `extra` object on each record. The generic start/end year fields have been removed from the form and exports. Existing v2 records remain readable; records created before these fields existed simply show blank module-specific inputs when edited.
 
 The dedicated field sets cover player identity and career, club identity and history, competition format and editions, coach career and style, national-team honours, federation governance, stadium characteristics, referee career, season outcomes, match details, award editions, tactical concepts, and manually tracked changes. Some multi-entry history fields are textareas in this iteration; normalized linked entities and per-season stat tables remain future work.
