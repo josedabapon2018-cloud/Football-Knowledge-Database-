@@ -1,0 +1,12 @@
+{
+  "name": "Football Knowledge Database",
+  "short_name": "FKD",
+  "description": "Tu enciclopedia personal del fútbol.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d120f",
+  "theme_color": "#101713",
+  "icons": []
+}
