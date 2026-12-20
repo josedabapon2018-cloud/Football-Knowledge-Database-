@@ -75,3 +75,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .other-option-field[hidden]{display:none}
 .other-option-field input{width:100%;border:1px solid var(--line);border-radius:9px;background:#0e1510;color:var(--text);padding:11px;font:13px inherit}
 :root[data-theme="light"] .other-option-field input{background:#f7faf6;color:var(--text)}
+
+
+/* Club competitive status multi-select */
+.multi-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.multi-choice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--panel);font-size:12px}
+.multi-choice input{width:16px;height:16px;accent-color:var(--accent)}
+@media(max-width:420px){.multi-choice-grid{grid-template-columns:1fr}}
