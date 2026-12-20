@@ -68,3 +68,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .linked-detail b{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.06em}
 .linked-detail span{color:var(--text)}
 @media(max-width:600px){.relation-control{align-items:stretch}.relation-add{padding:9px}}
+
+
+/* Required custom text when selecting an Other option */
+.other-option-field{display:grid;gap:7px;margin-top:8px;color:var(--muted);font-size:11px;font-weight:600}
+.other-option-field[hidden]{display:none}
+.other-option-field input{width:100%;border:1px solid var(--line);border-radius:9px;background:#0e1510;color:var(--text);padding:11px;font:13px inherit}
+:root[data-theme="light"] .other-option-field input{background:#f7faf6;color:var(--text)}
