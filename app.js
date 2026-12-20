@@ -180,7 +180,7 @@ const fieldDefs={
     ],
     [
       "competitionType",
-      "Tipo",
+      "Ámbito",
       "select",
       "Clubes|Selecciones"
     ],
