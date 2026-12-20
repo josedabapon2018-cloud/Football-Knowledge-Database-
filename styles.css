@@ -20,3 +20,6 @@
 :root[data-theme="light"] .nav-item.active,:root[data-theme="light"] .nav-item:hover{background:#dcebd7;color:#285b1c}
 :root[data-theme="green"]{--bg:#071b13;--panel:#0d2a1d;--panel2:#153a28;--line:#24533a;--text:#f0fff4;--muted:#9ab9a5;--green:#a6f06a;--green2:#c4ff91}
 :root[data-theme="green"] .sidebar{background:#092117}
+
+#printReport{display:none}
+@media print{#printReport{display:block;background:#fff;color:#111;padding:18px;font-family:Arial,sans-serif}#printReport h1{font-size:25px;border-bottom:3px solid #222;padding-bottom:10px}#printReport h2{font-size:19px;border-bottom:1px solid #999;padding:10px 0}#printReport article{break-inside:avoid;border-bottom:1px solid #ddd;padding:7px 0}#printReport article h3{font-size:14px;margin:3px 0}#printReport article p{font-size:10px;margin:4px 0;color:#333}.app-shell{display:none!important}}
