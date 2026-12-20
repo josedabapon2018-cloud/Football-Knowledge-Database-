@@ -46,3 +46,6 @@ Se ampliaron los vínculos entre fichas: jugadores con clubes anteriores, entren
 ## Clasificación de clubes y competiciones
 
 En clubes, la condición competitiva es una clasificación múltiple: profesional, semiprofesional, amateur, formativo, filial y reserva. Se puede marcar más de una condición, ya que pueden coexistir dentro de la estructura de un club. El campo genérico «Rol» se oculta en clubes y competiciones; en competiciones se utilizan los campos específicos «Ámbito», «Nivel / división» y «Formato».
+
+
+El campo genérico «Rol / categoría» fue retirado del formulario común para evitar que aparezca en módulos donde no tiene un significado claro. Los registros antiguos conservan sus datos históricos de rol, pero ya no se edita desde el formulario general. Cada módulo debe utilizar campos específicos cuando corresponda.
