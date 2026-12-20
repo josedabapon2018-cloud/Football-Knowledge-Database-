@@ -34,3 +34,10 @@ The dedicated field sets cover player identity and career, club identity and his
 ## Relational records (v0.4)
 
 Records now support stable links to other records through a `links` object. Single links store a `{category,id}` reference; multi-links store an array of references. Searchable suggestions are populated from records already created, and the editor validates selections before saving. Country fields provide a localized searchable list. Clubs can link several competitions and seasons; players can link clubs, national teams, competitions and seasons; seasons can link competitions, champions and top players; matches can link competitions, teams, venues, referees and players. Links appear on record cards and are included in JSON and CSV backups. Older records without links remain valid.
+
+
+## Alcance masculino, opciones "Otro" y relaciones ampliadas (v0.5)
+
+La base inicial se orienta al fútbol masculino: se retiraron los campos de categoría femenina/mixta y el tipo de club que duplicaban esa decisión. En competiciones se conserva el ámbito clubes/selecciones, que sí es una distinción funcional; el campo genérico de rol queda oculto en ese módulo. Cuando un selector ofrece "Otro/Otra", aparece un campo de especificación obligatorio y no se permite guardar sin completarlo.
+
+Se ampliaron los vínculos entre fichas: jugadores con clubes anteriores, entrenadores, partidos y premios; clubes con jugadores, entrenadores, competiciones, temporadas, partidos, premios y táctica; competiciones con participantes, jugadores, entrenadores, árbitros, partidos, temporadas y premios; además de relaciones entre selecciones, federaciones, estadios, árbitros, temporadas, partidos y conceptos tácticos. Las relaciones siguen apuntando a fichas existentes y permiten múltiples selecciones donde corresponde.
