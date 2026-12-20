@@ -82,3 +82,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .multi-choice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--panel);font-size:12px}
 .multi-choice input{width:16px;height:16px;accent-color:var(--accent)}
 @media(max-width:420px){.multi-choice-grid{grid-template-columns:1fr}}
+
+/* Backup reminders and integrity tools */
+.backup-status{padding:10px 12px;border-left:3px solid var(--green);background:var(--panel2);border-radius:6px;font-size:11px!important}
+#specificFields .relation-field{grid-column:1/-1}
