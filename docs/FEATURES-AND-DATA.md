@@ -23,3 +23,9 @@ JSON export includes app name, version, export timestamp and all module arrays. 
 ## Offline behavior
 
 The service worker caches the static application shell. It does not provide server sync, background data feeds or guaranteed offline access before the first successful online load.
+
+## Module-specific structured fields (v0.3)
+
+The record editor now adds a dedicated field set for each of the 13 modules. The common name, country, category, year range, description and notes remain available, while module-specific values are stored in an `extra` object on each record. Existing v2 records remain readable; records created before these fields existed simply show blank module-specific inputs when edited.
+
+The dedicated field sets cover player identity and career, club identity and history, competition format and editions, coach career and style, national-team honours, federation governance, stadium characteristics, referee career, season outcomes, match details, award editions, tactical concepts, and manually tracked changes. Some multi-entry history fields are textareas in this iteration; normalized linked entities and per-season stat tables remain future work.
