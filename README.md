@@ -1,16 +1,45 @@
 # Football Knowledge Database (FKD)
 
-FKD is a bilingual (Spanish/English), mobile-first football encyclopedia designed for iPhone and Android tablets.
+FKD is a bilingual Spanish/English football encyclopedia for iPhone and Android tablets. It is designed for historical and structured football knowledge, not live scores or current league tables.
 
-## Product principles
-- Historical and encyclopedic information, not live league tables or live scores.
-- Manually curated records with editable player, club, competition, coach, national-team, stadium, referee and tactical-concept entries.
-- Local-first data storage with import/export backups.
-- Preserve career history when a player or coach changes clubs.
-- Dark, white and green football-inspired visual identity.
+## Current application
 
-## Current status
-The repository is being initialized. Automated transfer monitoring, push notifications, cloud accounts and PDF export are planned capabilities, not yet implemented.
+- Responsive, installable web app (PWA) with dark, light and green themes.
+- Modules for players, clubs, competitions, coaches, national teams, federations, stadiums, referees, seasons, historic matches, awards, tactics and manual alerts.
+- Create, edit, search and delete records.
+- Record country, role/category, year range, description and notes.
+- Local browser storage; JSON backup/import and CSV export.
+- Print-friendly layout to save a PDF from the browser.
+- Basic offline app-shell cache after the first successful load.
+- Starter examples of historic matches and Ballon d'Or winners.
 
-## Development
-The first release is a responsive web app/PWA intended to work on iPhone and Android tablets. Data accuracy and stability take priority over automatic population.
+## Run locally
+
+Serve this folder from a local static web server. Opening `index.html` directly works for basic browsing, but service-worker/offline and install features require HTTPS or localhost.
+
+## Publish with GitHub Pages
+
+1. Open repository **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. Open **Actions**, run the workflow **Deploy FKD to GitHub Pages**, and wait for it to finish.
+4. Open the published URL. On iPhone use Safari → Share → Add to Home Screen. On Android use Chrome → Install app / Add to Home screen.
+
+The validation workflow runs on pushes to `main`. The deployment workflow is manual so Pages is not deployed until the owner enables GitHub Actions as the Pages source.
+
+## Data and privacy
+
+The current version stores records in the browser's localStorage. The app does not send records to a server. Browser data can be lost when site data is cleared, so export JSON backups regularly. JSON import replaces the current database after confirmation.
+
+## Not implemented yet
+
+- User accounts, cloud sync and shared access.
+- Automatic transfer/loan/coach-change monitoring and device push notifications.
+- Verified live data feeds or automatic data population.
+- Dedicated PDF document generation (current PDF option uses the browser print dialog).
+- Full relational links between entities and advanced statistical profiles.
+
+These features require additional services, data sources, security design and testing. They are not represented as active features in this release.
+
+## Accuracy
+
+The starter historical entries are examples, not an exhaustive or continuously updated database. Check facts before using them in formal research. FKD intentionally lets the user curate the encyclopedia.
