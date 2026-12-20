@@ -54,3 +54,12 @@ El campo genérico «Rol / categoría» fue retirado del formulario común para 
 ## Relaciones heredadas automáticamente (v0.6)
 
 Las relaciones entre clubes, jugadores, entrenadores y competiciones también se muestran de forma derivada. Un jugador hereda las competiciones vinculadas a su club actual o a sus clubes anteriores; un entrenador hereda las competiciones de sus equipos vinculados. En la ficha de una competición se muestran los jugadores y entrenadores vinculados a los clubes participantes, tanto mediante relaciones registradas en el club como mediante sus vínculos individuales con ese club. Estas relaciones derivadas no duplican ni sobrescriben los vínculos manuales: se calculan al mostrar los registros y se actualizan al cambiar los vínculos de origen.
+
+
+## Reliability and data integrity (v0.7)
+
+The editor no longer references the removed generic role field. Deleting a record also removes references to it from other records, and the operation rolls back if local storage cannot be saved. Saving a name that already exists in the same module asks for confirmation rather than silently creating a duplicate.
+
+The Settings screen includes a read-only integrity check for duplicate names, broken links and records without names. JSON imports now require all module arrays, reject malformed records and duplicate IDs, normalize missing metadata, and remove links that point to records absent from the imported backup. Exporting JSON records the local date of the last backup and displays a reminder when no backup exists or the last one is at least seven days old.
+
+Global search also includes automatically derived relationships. These checks run locally and do not transmit user records.
