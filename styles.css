@@ -31,3 +31,7 @@
 #specificFields input,#specificFields textarea,#specificFields select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0e1510;color:var(--text);padding:11px;font:13px inherit;resize:vertical;min-height:40px}
 #specificFields select{appearance:auto}
 :root[data-theme="light"] #specificFields input,:root[data-theme="light"] #specificFields textarea,:root[data-theme="light"] #specificFields select{background:#f7faf6;color:var(--text)}
+
+.extra-details{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.extra-detail{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(0,1.2fr);gap:8px;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.extra-detail b{color:var(--green2);font-weight:700}.extra-detail span{color:var(--muted);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
