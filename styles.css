@@ -54,3 +54,17 @@
 button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){#recordDialog{width:calc(100% - 16px);max-height:92dvh;padding:16px}#recordForm .common-fields,#specificFields{grid-template-columns:1fr}#recordForm .common-fields>* ,#specificFields>*{grid-column:1/-1}.module-toolbar select{flex:1;min-width:120px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Relational selectors */
+.relation-control{display:flex;gap:8px;align-items:center}
+.relation-control input[type=search]{min-width:0;flex:1}
+.relation-add{white-space:nowrap;padding:10px 13px}
+.relation-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.relation-chip{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--text);font-size:11px}
+.relation-chip button{border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
+.relation-help{font-size:10px;color:var(--muted);font-weight:400}
+.linked-details{display:grid;gap:6px;margin:10px 0}
+.linked-detail{display:grid;gap:2px;border-left:2px solid var(--green);padding-left:8px;font-size:11px}
+.linked-detail b{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.linked-detail span{color:var(--text)}
+@media(max-width:600px){.relation-control{align-items:stretch}.relation-add{padding:9px}}
