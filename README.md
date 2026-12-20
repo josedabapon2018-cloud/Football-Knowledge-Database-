@@ -4,6 +4,8 @@ FKD is a bilingual Spanish/English football encyclopedia for iPhone and Android 
 
 ## Current application
 
+The repository includes a GitHub Actions validation workflow (JavaScript syntax, manifest JSON and required files).
+
 - Responsive, installable web app (PWA) with dark, light and green themes.
 - Modules for players, clubs, competitions, coaches, national teams, federations, stadiums, referees, seasons, historic matches, awards, tactics and manual alerts.
 - Create, edit, search and delete records.
