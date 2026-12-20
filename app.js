@@ -1,6 +1,756 @@
 const KEY="fkd.database.v2";
 const categories=["players","clubs","competitions","coaches","nationalTeams","federations","stadiums","referees","seasons","matches","awards","tactics","alerts"];
-const fieldDefs={"players":[["fullName","Nombre completo"],["birthDate","Fecha de nacimiento","date"],["birthPlace","Lugar de nacimiento"],["nationality","Nacionalidad"],["position","Posición principal"],["secondaryPosition","Posiciones secundarias"],["preferredFoot","Pie hábil","select","Derecho|Izquierdo|Ambidiestro"],["height","Estatura (cm)","number"],["currentClub","Club actual"],["shirtNumber","Dorsal","number"],["career","Trayectoria por clubes","textarea"],["seasonStats","Estadísticas por temporada","textarea"],["nationalTeam","Selección nacional"],["internationalCaps","Partidos internacionales","number"],["honours","Títulos y premios","textarea"],["notableMatches","Partidos destacados","textarea"],["status","Estado","select","Activo|Retirado|Sin club|Otro"]],"clubs":[["officialName","Nombre oficial"],["shortName","Nombre corto"],["country","País"],["city","Ciudad"],["founded","Año de fundación","number"],["clubType","Tipo de club","select","Masculino|Femenino|Otro"],["league","Liga / competición principal"],["stadium","Estadio"],["capacity","Aforo","number"],["manager","Entrenador actual"],["president","Presidente"],["colours","Colores"],["nickname","Apodo"],["rivals","Rivalidades"],["titles","Títulos","textarea"],["historicSquads","Plantillas históricas","textarea"],["seasons","Temporadas destacadas","textarea"],["clubHistory","Historia del club","textarea"]],"competitions":[["officialName","Nombre oficial"],["shortName","Abreviatura"],["country","País / ámbito"],["confederation","Confederación","select","FIFA|UEFA|CONMEBOL|CONCACAF|AFC|CAF|OFC|Nacional|Otra"],["competitionType","Tipo","select","Clubes|Selecciones"],["gender","Categoría","select","Masculina|Femenina|Mixta"],["level","Nivel / división"],["format","Formato","select","Liga|Eliminación directa|Fase de grupos + eliminatorias|Liga y eliminatorias|Otro"],["frequency","Periodicidad"],["founded","Año de fundación","number"],["currentHolder","Campeón vigente"],["mostSuccessful","Club / selección más laureada"],["editions","Ediciones y campeones","textarea"],["participants","Participantes / clasificación","textarea"],["rules","Reglamento y criterios","textarea"]],"coaches":[["fullName","Nombre completo"],["birthDate","Fecha de nacimiento","date"],["nationality","Nacionalidad"],["coachingRole","Cargo / especialidad"],["currentTeam","Equipo actual"],["career","Trayectoria de equipos y periodos","textarea"],["style","Estilo de juego"],["formations","Formaciones habituales"],["honours","Títulos y premios","textarea"],["notableSeasons","Temporadas destacadas","textarea"]],"nationalTeams":[["officialName","Nombre oficial"],["country","País"],["confederation","Confederación"],["nickname","Apodo"],["federation","Federación"],["association","Estadio / sede habitual"],["coach","Seleccionador actual"],["captain","Capitán"],["ranking","Ranking (con fecha)"],["honours","Títulos y participaciones","textarea"],["historicSquads","Plantillas históricas","textarea"],["rivalries","Rivalidades","textarea"]],"federations":[["officialName","Nombre oficial"],["acronym","Sigla"],["country","País / ámbito"],["confederation","Confederación"],["founded","Año de fundación","number"],["headquarters","Sede"],["president","Presidente"],["memberSince","Afiliación FIFA / confederación"],["competitions","Competiciones organizadas","textarea"],["responsibilities","Funciones y jurisdicción","textarea"]],"stadiums":[["officialName","Nombre oficial"],["otherNames","Otros nombres"],["country","País"],["city","Ciudad"],["address","Dirección"],["opened","Inauguración","number"],["capacity","Capacidad","number"],["surface","Superficie","select","Césped natural|Césped artificial|Híbrido|Otra"],["homeClub","Club / selección local"],["architect","Arquitecto"],["renovations","Ampliaciones y remodelaciones","textarea"],["historicEvents","Partidos y eventos destacados","textarea"]],"referees":[["fullName","Nombre completo"],["nationality","Nacionalidad"],["birthDate","Fecha de nacimiento","date"],["association","Asociación"],["category","Categoría / nivel"],["careerStart","Debut profesional","number"],["international","Árbitro internacional desde","number"],["majorTournaments","Torneos dirigidos","textarea"],["notableMatches","Partidos destacados","textarea"],["careerStatus","Estado","select","Activo|Retirado"]],"seasons":[["seasonName","Nombre de temporada"],["competition","Competición"],["country","País"],["startDate","Fecha de inicio","date"],["endDate","Fecha de término","date"],["champion","Campeón"],["runnerUp","Subcampeón"],["topScorer","Máximo goleador"],["topAssists","Máximo asistente"],["finalTable","Clasificación final","textarea"],["keyEvents","Hechos destacados","textarea"]],"matches":[["matchDate","Fecha del partido","date"],["competition","Competición"],["stage","Fase / instancia"],["homeTeam","Equipo local"],["homeScore","Goles local","number"],["awayTeam","Equipo visitante"],["awayScore","Goles visitante","number"],["venue","Estadio / ciudad"],["attendance","Asistencia","number"],["goals","Goleadores y minutos","textarea"],["lineups","Alineaciones","textarea"],["summary","Resumen del partido","textarea"],["importance","Importancia histórica"]],"awards":[["officialName","Nombre oficial del premio"],["organiser","Organizador"],["country","País / ámbito"],["awardCategory","Categoría","select","Individual|Equipo|Entrenador|Jugador|Otro"],["edition","Edición / año","number"],["winner","Ganador"],["clubOrTeam","Club / selección del ganador"],["runnerUp","Segundo lugar"],["nominees","Nominados","textarea"],["criteria","Criterios de elección","textarea"],["history","Historial de ganadores","textarea"]],"tactics":[["conceptType","Tipo de concepto","select","Sistema|Formación|Principio|Fase de juego|Presión|Salida de balón|Transición|Otro"],["phase","Fase de juego","select","Ataque|Defensa|Transición ofensiva|Transición defensiva|ABP|Todas"],["formation","Formación / estructura"],["principles","Principios clave","textarea"],["roles","Roles y responsabilidades","textarea"],["strengths","Ventajas","textarea"],["weaknesses","Debilidades","textarea"],["examples","Equipos / entrenadores de ejemplo","textarea"],["variations","Variantes y ajustes","textarea"]],"alerts":[["changeType","Tipo de cambio","select","Fichaje|Cesión|Regreso de cesión|Cambio de dorsal|Cambio de entrenador|Retiro|Ascenso|Descenso|Cambio de nombre|Otro"],["entity","Jugador / club / entrenador"],["fromEntity","Origen"],["toEntity","Destino"],["effectiveDate","Fecha efectiva","date"],["announcementDate","Fecha de anuncio","date"],["status","Estado","select","Rumor|Confirmado|Cancelado|Revisar"],["source","Fuente / enlace"],["details","Detalles del movimiento","textarea"],["reviewDate","Fecha para revisar","date"]]};\nconst labels={players:"Jugadores",clubs:"Clubes",competitions:"Competiciones",coaches:"Entrenadores",nationalTeams:"Selecciones",federations:"Federaciones",stadiums:"Estadios",referees:"Árbitros",seasons:"Temporadas",matches:"Partidos históricos",awards:"Premios",tactics:"Táctica",alerts:"Alertas"};
+const fieldDefs={
+  "players": [
+    [
+      "fullName",
+      "Nombre completo"
+    ],
+    [
+      "birthDate",
+      "Fecha de nacimiento",
+      "date"
+    ],
+    [
+      "birthPlace",
+      "Lugar de nacimiento"
+    ],
+    [
+      "nationality",
+      "Nacionalidad"
+    ],
+    [
+      "position",
+      "Posición principal"
+    ],
+    [
+      "secondaryPosition",
+      "Posiciones secundarias"
+    ],
+    [
+      "preferredFoot",
+      "Pie hábil",
+      "select",
+      "Derecho|Izquierdo|Ambidiestro"
+    ],
+    [
+      "height",
+      "Estatura (cm)",
+      "number"
+    ],
+    [
+      "currentClub",
+      "Club actual"
+    ],
+    [
+      "shirtNumber",
+      "Dorsal",
+      "number"
+    ],
+    [
+      "career",
+      "Trayectoria por clubes",
+      "textarea"
+    ],
+    [
+      "seasonStats",
+      "Estadísticas por temporada",
+      "textarea"
+    ],
+    [
+      "nationalTeam",
+      "Selección nacional"
+    ],
+    [
+      "internationalCaps",
+      "Partidos internacionales",
+      "number"
+    ],
+    [
+      "honours",
+      "Títulos y premios",
+      "textarea"
+    ],
+    [
+      "notableMatches",
+      "Partidos destacados",
+      "textarea"
+    ],
+    [
+      "status",
+      "Estado",
+      "select",
+      "Activo|Retirado|Sin club|Otro"
+    ]
+  ],
+  "clubs": [
+    [
+      "officialName",
+      "Nombre oficial"
+    ],
+    [
+      "shortName",
+      "Nombre corto"
+    ],
+    [
+      "country",
+      "País"
+    ],
+    [
+      "city",
+      "Ciudad"
+    ],
+    [
+      "founded",
+      "Año de fundación",
+      "number"
+    ],
+    [
+      "clubType",
+      "Tipo de club",
+      "select",
+      "Masculino|Femenino|Otro"
+    ],
+    [
+      "league",
+      "Liga / competición principal"
+    ],
+    [
+      "stadium",
+      "Estadio"
+    ],
+    [
+      "capacity",
+      "Aforo",
+      "number"
+    ],
+    [
+      "manager",
+      "Entrenador actual"
+    ],
+    [
+      "president",
+      "Presidente"
+    ],
+    [
+      "colours",
+      "Colores"
+    ],
+    [
+      "nickname",
+      "Apodo"
+    ],
+    [
+      "rivals",
+      "Rivalidades"
+    ],
+    [
+      "titles",
+      "Títulos",
+      "textarea"
+    ],
+    [
+      "historicSquads",
+      "Plantillas históricas",
+      "textarea"
+    ],
+    [
+      "seasons",
+      "Temporadas destacadas",
+      "textarea"
+    ],
+    [
+      "clubHistory",
+      "Historia del club",
+      "textarea"
+    ]
+  ],
+  "competitions": [
+    [
+      "officialName",
+      "Nombre oficial"
+    ],
+    [
+      "shortName",
+      "Abreviatura"
+    ],
+    [
+      "country",
+      "País / ámbito"
+    ],
+    [
+      "confederation",
+      "Confederación",
+      "select",
+      "FIFA|UEFA|CONMEBOL|CONCACAF|AFC|CAF|OFC|Nacional|Otra"
+    ],
+    [
+      "competitionType",
+      "Tipo",
+      "select",
+      "Clubes|Selecciones"
+    ],
+    [
+      "gender",
+      "Categoría",
+      "select",
+      "Masculina|Femenina|Mixta"
+    ],
+    [
+      "level",
+      "Nivel / división"
+    ],
+    [
+      "format",
+      "Formato",
+      "select",
+      "Liga|Eliminación directa|Fase de grupos + eliminatorias|Liga y eliminatorias|Otro"
+    ],
+    [
+      "frequency",
+      "Periodicidad"
+    ],
+    [
+      "founded",
+      "Año de fundación",
+      "number"
+    ],
+    [
+      "currentHolder",
+      "Campeón vigente"
+    ],
+    [
+      "mostSuccessful",
+      "Club / selección más laureada"
+    ],
+    [
+      "editions",
+      "Ediciones y campeones",
+      "textarea"
+    ],
+    [
+      "participants",
+      "Participantes / clasificación",
+      "textarea"
+    ],
+    [
+      "rules",
+      "Reglamento y criterios",
+      "textarea"
+    ]
+  ],
+  "coaches": [
+    [
+      "fullName",
+      "Nombre completo"
+    ],
+    [
+      "birthDate",
+      "Fecha de nacimiento",
+      "date"
+    ],
+    [
+      "nationality",
+      "Nacionalidad"
+    ],
+    [
+      "coachingRole",
+      "Cargo / especialidad"
+    ],
+    [
+      "currentTeam",
+      "Equipo actual"
+    ],
+    [
+      "career",
+      "Trayectoria de equipos y periodos",
+      "textarea"
+    ],
+    [
+      "style",
+      "Estilo de juego"
+    ],
+    [
+      "formations",
+      "Formaciones habituales"
+    ],
+    [
+      "honours",
+      "Títulos y premios",
+      "textarea"
+    ],
+    [
+      "notableSeasons",
+      "Temporadas destacadas",
+      "textarea"
+    ]
+  ],
+  "nationalTeams": [
+    [
+      "officialName",
+      "Nombre oficial"
+    ],
+    [
+      "country",
+      "País"
+    ],
+    [
+      "confederation",
+      "Confederación"
+    ],
+    [
+      "nickname",
+      "Apodo"
+    ],
+    [
+      "federation",
+      "Federación"
+    ],
+    [
+      "association",
+      "Estadio / sede habitual"
+    ],
+    [
+      "coach",
+      "Seleccionador actual"
+    ],
+    [
+      "captain",
+      "Capitán"
+    ],
+    [
+      "ranking",
+      "Ranking (con fecha)"
+    ],
+    [
+      "honours",
+      "Títulos y participaciones",
+      "textarea"
+    ],
+    [
+      "historicSquads",
+      "Plantillas históricas",
+      "textarea"
+    ],
+    [
+      "rivalries",
+      "Rivalidades",
+      "textarea"
+    ]
+  ],
+  "federations": [
+    [
+      "officialName",
+      "Nombre oficial"
+    ],
+    [
+      "acronym",
+      "Sigla"
+    ],
+    [
+      "country",
+      "País / ámbito"
+    ],
+    [
+      "confederation",
+      "Confederación"
+    ],
+    [
+      "founded",
+      "Año de fundación",
+      "number"
+    ],
+    [
+      "headquarters",
+      "Sede"
+    ],
+    [
+      "president",
+      "Presidente"
+    ],
+    [
+      "memberSince",
+      "Afiliación FIFA / confederación"
+    ],
+    [
+      "competitions",
+      "Competiciones organizadas",
+      "textarea"
+    ],
+    [
+      "responsibilities",
+      "Funciones y jurisdicción",
+      "textarea"
+    ]
+  ],
+  "stadiums": [
+    [
+      "officialName",
+      "Nombre oficial"
+    ],
+    [
+      "otherNames",
+      "Otros nombres"
+    ],
+    [
+      "country",
+      "País"
+    ],
+    [
+      "city",
+      "Ciudad"
+    ],
+    [
+      "address",
+      "Dirección"
+    ],
+    [
+      "opened",
+      "Inauguración",
+      "number"
+    ],
+    [
+      "capacity",
+      "Capacidad",
+      "number"
+    ],
+    [
+      "surface",
+      "Superficie",
+      "select",
+      "Césped natural|Césped artificial|Híbrido|Otra"
+    ],
+    [
+      "homeClub",
+      "Club / selección local"
+    ],
+    [
+      "architect",
+      "Arquitecto"
+    ],
+    [
+      "renovations",
+      "Ampliaciones y remodelaciones",
+      "textarea"
+    ],
+    [
+      "historicEvents",
+      "Partidos y eventos destacados",
+      "textarea"
+    ]
+  ],
+  "referees": [
+    [
+      "fullName",
+      "Nombre completo"
+    ],
+    [
+      "nationality",
+      "Nacionalidad"
+    ],
+    [
+      "birthDate",
+      "Fecha de nacimiento",
+      "date"
+    ],
+    [
+      "association",
+      "Asociación"
+    ],
+    [
+      "category",
+      "Categoría / nivel"
+    ],
+    [
+      "careerStart",
+      "Debut profesional",
+      "number"
+    ],
+    [
+      "international",
+      "Árbitro internacional desde",
+      "number"
+    ],
+    [
+      "majorTournaments",
+      "Torneos dirigidos",
+      "textarea"
+    ],
+    [
+      "notableMatches",
+      "Partidos destacados",
+      "textarea"
+    ],
+    [
+      "careerStatus",
+      "Estado",
+      "select",
+      "Activo|Retirado"
+    ]
+  ],
+  "seasons": [
+    [
+      "seasonName",
+      "Nombre de temporada"
+    ],
+    [
+      "competition",
+      "Competición"
+    ],
+    [
+      "country",
+      "País"
+    ],
+    [
+      "startDate",
+      "Fecha de inicio",
+      "date"
+    ],
+    [
+      "endDate",
+      "Fecha de término",
+      "date"
+    ],
+    [
+      "champion",
+      "Campeón"
+    ],
+    [
+      "runnerUp",
+      "Subcampeón"
+    ],
+    [
+      "topScorer",
+      "Máximo goleador"
+    ],
+    [
+      "topAssists",
+      "Máximo asistente"
+    ],
+    [
+      "finalTable",
+      "Clasificación final",
+      "textarea"
+    ],
+    [
+      "keyEvents",
+      "Hechos destacados",
+      "textarea"
+    ]
+  ],
+  "matches": [
+    [
+      "matchDate",
+      "Fecha del partido",
+      "date"
+    ],
+    [
+      "competition",
+      "Competición"
+    ],
+    [
+      "stage",
+      "Fase / instancia"
+    ],
+    [
+      "homeTeam",
+      "Equipo local"
+    ],
+    [
+      "homeScore",
+      "Goles local",
+      "number"
+    ],
+    [
+      "awayTeam",
+      "Equipo visitante"
+    ],
+    [
+      "awayScore",
+      "Goles visitante",
+      "number"
+    ],
+    [
+      "venue",
+      "Estadio / ciudad"
+    ],
+    [
+      "attendance",
+      "Asistencia",
+      "number"
+    ],
+    [
+      "goals",
+      "Goleadores y minutos",
+      "textarea"
+    ],
+    [
+      "lineups",
+      "Alineaciones",
+      "textarea"
+    ],
+    [
+      "summary",
+      "Resumen del partido",
+      "textarea"
+    ],
+    [
+      "importance",
+      "Importancia histórica"
+    ]
+  ],
+  "awards": [
+    [
+      "officialName",
+      "Nombre oficial del premio"
+    ],
+    [
+      "organiser",
+      "Organizador"
+    ],
+    [
+      "country",
+      "País / ámbito"
+    ],
+    [
+      "awardCategory",
+      "Categoría",
+      "select",
+      "Individual|Equipo|Entrenador|Jugador|Otro"
+    ],
+    [
+      "edition",
+      "Edición / año",
+      "number"
+    ],
+    [
+      "winner",
+      "Ganador"
+    ],
+    [
+      "clubOrTeam",
+      "Club / selección del ganador"
+    ],
+    [
+      "runnerUp",
+      "Segundo lugar"
+    ],
+    [
+      "nominees",
+      "Nominados",
+      "textarea"
+    ],
+    [
+      "criteria",
+      "Criterios de elección",
+      "textarea"
+    ],
+    [
+      "history",
+      "Historial de ganadores",
+      "textarea"
+    ]
+  ],
+  "tactics": [
+    [
+      "conceptType",
+      "Tipo de concepto",
+      "select",
+      "Sistema|Formación|Principio|Fase de juego|Presión|Salida de balón|Transición|Otro"
+    ],
+    [
+      "phase",
+      "Fase de juego",
+      "select",
+      "Ataque|Defensa|Transición ofensiva|Transición defensiva|ABP|Todas"
+    ],
+    [
+      "formation",
+      "Formación / estructura"
+    ],
+    [
+      "principles",
+      "Principios clave",
+      "textarea"
+    ],
+    [
+      "roles",
+      "Roles y responsabilidades",
+      "textarea"
+    ],
+    [
+      "strengths",
+      "Ventajas",
+      "textarea"
+    ],
+    [
+      "weaknesses",
+      "Debilidades",
+      "textarea"
+    ],
+    [
+      "examples",
+      "Equipos / entrenadores de ejemplo",
+      "textarea"
+    ],
+    [
+      "variations",
+      "Variantes y ajustes",
+      "textarea"
+    ]
+  ],
+  "alerts": [
+    [
+      "changeType",
+      "Tipo de cambio",
+      "select",
+      "Fichaje|Cesión|Regreso de cesión|Cambio de dorsal|Cambio de entrenador|Retiro|Ascenso|Descenso|Cambio de nombre|Otro"
+    ],
+    [
+      "entity",
+      "Jugador / club / entrenador"
+    ],
+    [
+      "fromEntity",
+      "Origen"
+    ],
+    [
+      "toEntity",
+      "Destino"
+    ],
+    [
+      "effectiveDate",
+      "Fecha efectiva",
+      "date"
+    ],
+    [
+      "announcementDate",
+      "Fecha de anuncio",
+      "date"
+    ],
+    [
+      "status",
+      "Estado",
+      "select",
+      "Rumor|Confirmado|Cancelado|Revisar"
+    ],
+    [
+      "source",
+      "Fuente / enlace"
+    ],
+    [
+      "details",
+      "Detalles del movimiento",
+      "textarea"
+    ],
+    [
+      "reviewDate",
+      "Fecha para revisar",
+      "date"
+    ]
+  ]
+};
+const labels={players:"Jugadores",clubs:"Clubes",competitions:"Competiciones",coaches:"Entrenadores",nationalTeams:"Selecciones",federations:"Federaciones",stadiums:"Estadios",referees:"Árbitros",seasons:"Temporadas",matches:"Partidos históricos",awards:"Premios",tactics:"Táctica",alerts:"Alertas"};
 const icons={players:"♙",clubs:"▣",competitions:"♜",coaches:"♟",nationalTeams:"⚑",federations:"⌂",stadiums:"⌑",referees:"◉",seasons:"◷",matches:"⚽",awards:"✦",tactics:"⌘",alerts:"♧"};
 const enLabels={players:"Players",clubs:"Clubs",competitions:"Competitions",coaches:"Coaches",nationalTeams:"National teams",federations:"Federations",stadiums:"Stadiums",referees:"Referees",seasons:"Seasons",matches:"Historic matches",awards:"Awards",tactics:"Tactics",alerts:"Alerts"};
 const tr={
