@@ -790,7 +790,8 @@ function fieldText(key,spanish){return lang==="en"?(fieldLabelsEn[key]||spanish)
 function optionText(value){return lang==="en"?(optionLabelsEn[value]||value):value}
 function norm(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 function searchableText(r){const extra=Object.entries(r.extra||{}).flatMap(([k,v])=>[fieldText(k,k),v]);return norm([r.name,r.country,r.role,r.description,r.notes,label(r.category),...extra].join(" "))}
-\nfunction persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert("No se pudo guardar. Puede que el almacenamiento del navegador esté lleno.");return false}}
+
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert("No se pudo guardar. Puede que el almacenamiento del navegador esté lleno.");return false}}
 function t(k){return tr[lang][k]||k}
 function label(k){return lang==="en"?(enLabels[k]||labels[k]||k):(labels[k]||k)}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -817,7 +818,8 @@ function locate(id){for(const c of categories){const i=db[c].findIndex(r=>r.id==
 document.getElementById("navigation").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){page=b.dataset.page;searchQuery="";document.getElementById("globalSearch").value="";render()}});
 document.getElementById("pageContent").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]"),go=e.target.closest("[data-page]");if(edit){const found=locate(edit.dataset.edit);if(found){page=found.c;render();openEditor(edit.dataset.edit)}}if(del){const found=locate(del.dataset.delete);if(found&&confirm(t("confirmDelete"))){const removed=db[found.c].splice(found.i,1)[0];if(persist())render();else db[found.c].splice(found.i,0,removed)}}if(go){page=go.dataset.page;render()}});
 document.getElementById("languageToggle").addEventListener("click",()=>{lang=lang==="es"?"en":"es";document.documentElement.lang=lang;render()});
-document.getElementById("globalSearch").addEventListener("input",e=>{searchQuery=e.target.value.trim();page=searchQuery?"search":"dashboard";render()});\n
+document.getElementById("globalSearch").addEventListener("input",e=>{searchQuery=e.target.value.trim();page=searchQuery?"search":"dashboard";render()});
+
 document.getElementById("recordForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget);const extra={};for(const [key,value] of f.entries())if(key.startsWith("extra."))extra[key.slice(6)]=String(value).trim();const now=Date.now();const existing=editing?locate(editing)?.record:null;const item={id:editing||(crypto.randomUUID?crypto.randomUUID():String(now)+"-"+Math.random().toString(36).slice(2)),name:String(f.get("name")||"").trim(),country:String(f.get("country")||"").trim(),role:String(f.get("role")||"").trim(),description:String(f.get("description")||"").trim(),notes:String(f.get("notes")||"").trim(),extra,createdAt:existing?.createdAt||now,updatedAt:now};if(!item.name){e.currentTarget.elements.name.focus();return}const previous=JSON.stringify(db);if(editing){const found=locate(editing);if(found)db[found.c][found.i]=item}else db[page].push(item);if(!persist()){db=JSON.parse(previous);return}document.getElementById("recordDialog").close();render()});
 document.getElementById("closeDialog").addEventListener("click",()=>document.getElementById("recordDialog").close());document.getElementById("cancelDialog").addEventListener("click",()=>document.getElementById("recordDialog").close());
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
