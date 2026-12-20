@@ -49,3 +49,8 @@ En clubes, la condición competitiva es una clasificación múltiple: profesiona
 
 
 El campo genérico «Rol / categoría» fue retirado del formulario común para evitar que aparezca en módulos donde no tiene un significado claro. Los registros antiguos conservan sus datos históricos de rol, pero ya no se edita desde el formulario general. Cada módulo debe utilizar campos específicos cuando corresponda.
+
+
+## Relaciones heredadas automáticamente (v0.6)
+
+Las relaciones entre clubes, jugadores, entrenadores y competiciones también se muestran de forma derivada. Un jugador hereda las competiciones vinculadas a su club actual o a sus clubes anteriores; un entrenador hereda las competiciones de sus equipos vinculados. En la ficha de una competición se muestran los jugadores y entrenadores vinculados a los clubes participantes, tanto mediante relaciones registradas en el club como mediante sus vínculos individuales con ese club. Estas relaciones derivadas no duplican ni sobrescriben los vínculos manuales: se calculan al mostrar los registros y se actualizan al cambiar los vínculos de origen.
