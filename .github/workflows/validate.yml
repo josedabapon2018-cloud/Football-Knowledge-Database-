@@ -18,7 +18,9 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check app.js
-      - name: Check JavaScript service worker syntax\n        run: node --check sw.js\n      - name: Validate web manifest
+      - name: Check JavaScript service worker syntax
+        run: node --check sw.js
+      - name: Validate web manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
       - name: Check required application files
         run: |
