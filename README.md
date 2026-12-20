@@ -8,7 +8,9 @@ The repository includes a GitHub Actions validation workflow (JavaScript syntax,
 
 - Responsive, installable web app (PWA) with dark, light and green themes.
 - Modules for players, clubs, competitions, coaches, national teams, federations, stadiums, referees, seasons, historic matches, awards, tactics and manual alerts.
-- Create, edit, search across all record fields, sort and delete records.
+- Create, edit, search across all record fields (including linked records), sort and delete records.
+- Relational links between players, clubs, competitions, coaches and the other modules, including automatically derived club-to-competition relationships.
+- Duplicate-name warning, relationship cleanup when deleting records, database integrity check and JSON backup reminder.
 - Record shared metadata plus category-specific fields for every module.
 - Local browser storage; JSON backup/import and CSV export.
 - Print-friendly layout to save a PDF from the browser.
@@ -30,7 +32,7 @@ The validation workflow runs on pushes to `main`. The deployment workflow runs a
 
 ## Data and privacy
 
-The current version stores records in the browser's localStorage. The app does not send records to a server. Browser data can be lost when site data is cleared, so export JSON backups regularly. JSON import replaces the current database after confirmation.
+The current version stores records in the browser's localStorage. The app does not send records to a server. Browser data can be lost when site data is cleared, so export JSON backups regularly. JSON import replaces the current database after confirmation; malformed records are rejected and references to missing records are removed.
 
 ## Not implemented yet
 
@@ -38,7 +40,7 @@ The current version stores records in the browser's localStorage. The app does n
 - Automatic transfer/loan/coach-change monitoring and device push notifications.
 - Verified live data feeds or automatic data population.
 - Dedicated PDF document generation (current PDF option uses the browser print dialog).
-- Full relational links between entities and advanced statistical profiles.
+- Fully normalized contract-by-season career timelines and advanced statistical profiles.
 
 These features require additional services, data sources, security design and testing. They are not represented as active features in this release.
 
