@@ -1,4 +1,5 @@
 name: Validate FKD
+# Validates current main branch source
 on:
   push:
     branches: [main]
